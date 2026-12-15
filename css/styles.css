@@ -545,6 +545,8 @@ kbd { font-family: var(--font-mono); }
   align-items: center;
   gap: 22px;
   min-width: 0;
+  overflow-x: clip;
+  padding-inline: 4px;
 }
 .hero-stack {
   position: relative;
@@ -1374,6 +1376,8 @@ kbd { font-family: var(--font-mono); }
   gap: clamp(32px, 5vw, 72px);
   align-items: start;
 }
+.about-grid > * { min-width: 0; }
+.about-steps { min-width: 0; }
 .about-lead {
   margin-top: 20px;
   max-width: 40ch;
@@ -1500,6 +1504,8 @@ code.path {
 }
 .tree {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
   padding: 18px 20px;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -2004,7 +2010,7 @@ dialog.player[open] { animation: dialog-in 0.32s var(--ease-out); }
   .hero-visual { order: 2; }
   .hero-stack { max-width: 420px; aspect-ratio: 1 / 0.92; }
   .hp { width: min(196px, 52%); }
-  .about-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
   .about-intro { position: static; }
   .safety-grid { grid-template-columns: 1fr; }
 }
@@ -2027,6 +2033,13 @@ dialog.player[open] { animation: dialog-in 0.32s var(--ease-out); }
 
 @media (hover: none) {
   .card-btn:hover .card-poster { transform: none; }
+}
+
+@media (min-width: 981px) and (max-width: 1180px) {
+  .hp--left  { transform: translate(-50%, -50%) translateX(-44%) translateY(4%) rotate(-9deg) scale(0.8); }
+  .hp--right { transform: translate(-50%, -50%) translateX(44%) translateY(4%) rotate(9deg) scale(0.8); }
+  .hp--left:hover  { transform: translate(-50%, -50%) translateX(-46%) translateY(1%) rotate(-11deg) scale(0.84); }
+  .hp--right:hover { transform: translate(-50%, -50%) translateX(46%) translateY(1%) rotate(11deg) scale(0.84); }
 }
 
 @media (prefers-reduced-motion: reduce) {
